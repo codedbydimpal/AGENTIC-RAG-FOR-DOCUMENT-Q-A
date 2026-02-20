@@ -1,0 +1,22 @@
+name: Deploy to Streamlit Cloud
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Trigger Streamlit Cloud deployment
+      run: |
+        echo "Streamlit Cloud will auto-deploy from main branch"
+        echo "Make sure to configure secrets in Streamlit Cloud settings"
